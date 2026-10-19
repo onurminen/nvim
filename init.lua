@@ -132,6 +132,9 @@ vim.pack.add({
 
     -- Git signs
     "https://github.com/lewis6991/gitsigns.nvim",
+
+    -- Markdown Preview
+    "https://github.com/MeanderingProgrammer/render-markdown.nvim",
 })
 
 ----------------------------------------------------------------------
@@ -164,6 +167,10 @@ end, { desc = "Cycle OneDark styles" })
 
 -- Git signs
 require("gitsigns").setup()
+
+-- Render Markdown
+require("render-markdown").setup({})
+map("n", "<leader>md", "<cmd>RenderMarkdown toggle<cr>", { desc = "Toggle markdown render" })
 
 -- mini.nvim
 require("mini.icons").setup()
