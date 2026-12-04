@@ -46,7 +46,7 @@ opt.updatetime = 250
 opt.timeoutlen = 400
 opt.mouse = "a"
 opt.confirm = true
-opt.completeopt = {"menuone", "noselect", "popup", "fuzzy" }
+opt.completeopt = {"menuone", "noinsert", "popup", "fuzzy" }
 
 ----------------------------------------------------------------------
 -- Keymaps
@@ -112,7 +112,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.pack.add({
     -- colors
     "https://github.com/folke/tokyonight.nvim",
-    "https://github.com/ellisonleao/gruvbox.nvim",
     "https://github.com/mofiqul/dracula.nvim",
     "https://github.com/xiantang/darcula-dark.nvim",
     "https://github.com/mofiqul/vscode.nvim",
@@ -180,6 +179,8 @@ require("mini.extra").setup()
 require("mini.files").setup()
 require("mini.ai").setup()
 require("mini.surround").setup()
+require("mini.pairs").setup()
+require("mini.completion").setup()
 
 map("n", "<leader>ff", MiniPick.builtin.files, { desc = "Find files" })
 map("n", "<leader>fg", MiniPick.builtin.grep_live, { desc = "Grep text" })
@@ -187,6 +188,11 @@ map("n", "<leader>fb", MiniPick.builtin.buffers, { desc = "Buffers" })
 map("n", "<leader>fh", MiniPick.builtin.help, { desc = "Help tags" })
 map("n", "<leader>fd", MiniExtra.pickers.diagnostic, { desc = "Diagnostics" })
 map("n", "<leader>e", function() if not MiniFiles.close() then MiniFiles.open() end end, { desc = "File explorer" })
+
+-- Suggestions
+map("i", "<Tab>", [[pumvisible() ? "\<C-n>" : "\<Tab>"]], {expr = true })
+map("i", "<S-Tab>", [[pumvisible() ? "\<C-p>" : "\<S-Tab>"]], { expr = true})
+map("i", "<CR>", [[pumvisible() ? (complete_info().selected != -1 ? "\<C-y>" : "\<C-e>\<CR>") : "\<CR>"]], { expr = true })
 
 --map("n", "<leader>fc", MiniExtra.pickers.colorschemes, { desc = "Colorschemes" })
 local blocklist = {
