@@ -48,6 +48,19 @@ opt.mouse = "a"
 opt.confirm = true
 opt.completeopt = {"menuone", "noinsert", "popup", "fuzzy" }
 
+-- Copying in ssh connection
+if vim.env.SSH_TTY then
+    local osc52 = require("vim.ui.clipboard.osc52")
+    local function paste()
+        return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+    end
+    vim.g.clipboard = {
+        name = "OSC 52",
+        copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+        paste = { ["*"] = paste, ["*"] = paste },
+    }
+end
+
 ----------------------------------------------------------------------
 -- Keymaps
 ----------------------------------------------------------------------
@@ -123,8 +136,6 @@ vim.pack.add({
 
     -- LSP
     "https://github.com/neovim/nvim-lspconfig",
-    "https://github.com/mason-org/mason.nvim",
-    "https://github.com/mason-org/mason-lspconfig.nvim",
 
     -- Treesitter
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
@@ -224,7 +235,7 @@ end, { desc = "Colorschemes" })
 ----------------------------------------------------------------------
 --- Treesitter
 ----------------------------------------------------------------------
-require("nvim-treesitter").install({ "c", "cpp", "lua" })
+require("nvim-treesitter").install({ "c", "cpp", "lua", "markdown", "markdown_inline", "html", "nix", "bash"})
 
 -- On the main branch you start treesitter yourself for each buffer.
 vim.api.nvim_create_autocmd("FileType", {
@@ -235,15 +246,9 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 ----------------------------------------------------------------------
--- Mason: installs binaries into stdpath("data")/mason and adds them to PATH
+--- No mason in nixos
 ----------------------------------------------------------------------
-require("mason").setup()
-
-require("mason-lspconfig").setup({
-  ensure_installed = { "clangd", "lua_ls" },
-  -- automatic_enable defaults to true: every installed server gets
-  -- vim.lsp.enable() called for it, so there is no enable() list here.
-})
+vim.lsp.enable({ "clangd", "lua_ls" })
 
 ----------------------------------------------------------------------
 -- Overrides only: lspconfig already provides cmd, filetypes, root_markers
