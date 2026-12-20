@@ -87,7 +87,7 @@ vim.cmd([[
 ]])
 
 vim.api.nvim_create_autocmd("TextYankPost", {
-    callback = function() vim.hl.on_yank({ timeout = 150 }) end,
+    callback = function() vim.hl.hl_op({ timeout = 150 }) end,
 })
 
 -- Rebuild treesitter parsers whenever the plugin is installed or updated.
@@ -111,11 +111,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
     -- colors
-    "https://github.com/folke/tokyonight.nvim",
-    "https://github.com/mofiqul/dracula.nvim",
     "https://github.com/xiantang/darcula-dark.nvim",
-    "https://github.com/mofiqul/vscode.nvim",
-    { src = "https://github.com/EdenEast/nightfox.nvim", name = "nightfox" },
     { src = "https://github.com/navarasu/onedark.nvim", name = "onedark" },
 
     -- mini
@@ -194,22 +190,13 @@ map("i", "<Tab>", [[pumvisible() ? "\<C-n>" : "\<Tab>"]], {expr = true })
 map("i", "<S-Tab>", [[pumvisible() ? "\<C-p>" : "\<S-Tab>"]], { expr = true})
 map("i", "<CR>", [[pumvisible() ? (complete_info().selected != -1 ? "\<C-y>" : "\<C-e>\<CR>") : "\<CR>"]], { expr = true })
 
---map("n", "<leader>fc", MiniExtra.pickers.colorschemes, { desc = "Colorschemes" })
 local blocklist = {
-    "default", "blue", "darkblue", "delek", "desert",
-    "elflord", "evening", "habamax", "industry", "koehler",
-    "lunaperche", "morning", "murphy", "pablo", "peachpuff",
-    "quiet", "retrobox", "ron", "shine", "slate", "sorbet",
-    "torte", "vim", "wildcharm", "zaibatsu", "zellner",
-    "catppuccin-frappe", "catppuccin-nvim", "miniautumn",
-    "minisummer", "minispring", "miniwinter", "randomhue",
-    "miniblue", "minicyan", "minischeme", "rose-pine-dawn",
-    "dawnfox", "nordfox", "terafox", "nightfox", "dracula-soft",
-    "catppuccin-macchiato", "duskfox", "tokyonight-day",
-    "tokyonight-moon", "unokai", "catpuccin",
-    "catppuccin-latte", "catppuccin-mocha", "catppuccin",
-    "rose-pine", "rose-pine-moon", "rose-pine-main",
-    "tokyonight"
+    "blue", "catppuccin", "darkblue", "default", "delek", "desert",
+    "dracula", "dracula-soft", "elflord", "evening", "habamax", "industry", "koehler",
+    "lunaperche", "miniautumn", "miniblue", "minicyan", "minischeme",
+    "minispring", "minisummer", "miniwinter", "morning", "murphy", "pablo",
+    "peachpuff", "quiet", "randomhue", "retrobox", "ron", "shine", "slate",
+    "sorbet", "torte", "unokai", "vim", "wildcharm", "zaibatsu", "zellner",
 }
 
 map("n", "<leader>fc", function()
